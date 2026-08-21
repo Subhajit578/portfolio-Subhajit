@@ -335,7 +335,7 @@ const HomeBanner = () => {
             aria-label={site.name}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="name-heading font-display text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] select-none font-bold leading-none uppercase cursor-pointer overflow-hidden mb-5"
+            className="name-heading font-display text-6xl sm:text-6xl md:text-6xl lg:text-7xl xl:text-[7rem] select-none font-bold leading-none uppercase cursor-pointer overflow-hidden mb-5"
             style={{ perspective: '1000px' }}
           >
             <span aria-hidden="true" data-hero-name="mobile" className="block md:hidden">
@@ -343,7 +343,9 @@ const HomeBanner = () => {
               <span className="block">{splitText('Guchhait')}</span>
             </span>
             <span aria-hidden="true" data-hero-name="desktop" className="hidden md:block">
-              {splitText('Subhajit Guchhait')}
+              <span className="inline-block whitespace-nowrap">{splitText('Subhajit')}</span>
+              {splitText(' ')}
+              <span className="inline-block whitespace-nowrap">{splitText('Guchhait')}</span>
             </span>
           </h1>
         </div>

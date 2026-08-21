@@ -221,11 +221,11 @@ const TechStack = () => {
                 {stack.title}
               </h3>
 
-              <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                 {stack.technologies.map(({ name, Icon, color }) => (
                   <div
                     key={name}
-                    className="tech-item flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all duration-300 hover:bg-elevated-dark/40"
+                    className="tech-item flex min-w-0 items-center gap-3 p-3 rounded-lg cursor-pointer transition-all duration-300 hover:bg-elevated-dark/40"
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                   >
@@ -237,7 +237,7 @@ const TechStack = () => {
                         style={{ color }}
                       />
                     </div>
-                    <p className="text-sm sm:text-base font-mono font-bold text-cream">
+                    <p className="min-w-0 text-sm sm:text-base font-mono font-bold text-cream break-words leading-tight">
                       {name}
                     </p>
                   </div>
