@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValue, MotionValue } from 'framer-motion';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 interface WordProps {
@@ -74,6 +74,31 @@ export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
     offset: offset as any,
   });
 
+  /**
+   * Text sitting at the very bottom of a page can never satisfy the scroll
+   * range, because the document runs out of room before the element reaches
+   * the offset's end threshold. That left the final words permanently dim.
+   * Once the page is scrolled as far as it goes, force the reveal to finish.
+   */
+  const progress = useMotionValue(0);
+  useEffect(() => {
+    const sync = () => {
+      const doc = document.documentElement;
+      const scrollHeight = Math.max(doc.scrollHeight, document.body.scrollHeight);
+      const atBottom = window.innerHeight + window.scrollY >= scrollHeight - 2;
+      progress.set(atBottom ? 1 : scrollYProgress.get());
+    };
+    const unsubscribe = scrollYProgress.on('change', sync);
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+    return () => {
+      unsubscribe();
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [scrollYProgress, progress]);
+
   const words = text.split(/\s+/).filter(Boolean);
   const total = words.length;
 
@@ -86,7 +111,7 @@ export const ScrollWordReveal: React.FC<ScrollWordRevealProps> = ({
           <Word
             key={i}
             range={[start, end]}
-            progress={scrollYProgress}
+            progress={progress}
             dimOpacity={dimOpacity}
             highlightColor={highlightColor}
             dimColor={dimColor}

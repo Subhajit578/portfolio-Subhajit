@@ -356,8 +356,7 @@ const HomeBanner = () => {
               ref={paragraphRef}
               className="text-warm font-sans text-base sm:text-lg md:text-xl leading-relaxed mb-8 md:mb-10 text-center mx-auto"
             >
-              Software developer graduating May 2026, building scalable APIs, event-driven
-              services, and AI-powered products that stay fast and safe under real load.
+              Open to job opportunities worldwide. Software developer building software and infrastructure that holds up, and makes a difference to the people using it.
             </p>
 
             <div ref={tickerRef} className="w-full flex justify-center">

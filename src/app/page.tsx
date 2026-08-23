@@ -12,6 +12,7 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useEffect, useRef } from 'react';
 import HomeBanner from '@/components/sections/HomeBanner';
 import Projects from '@/components/sections/Projects';
+import Experience from '@/components/sections/Experience';
 import About from '@/components/sections/About';
 import MarqueeStrip from '@/components/sections/MarqueeStrip';
 import CurvedSectionDivider from '@/components/ui/CurvedSectionDivider';
@@ -107,6 +108,9 @@ export default function Home() {
         </div>
         <section className="relative z-20 bg-cream">
           <Projects />
+        </section>
+        <section className="relative z-20 bg-cream">
+          <Experience />
         </section>
         <MarqueeStrip />
         <CurvedSectionDivider curveColor="#E8E4DE" bottomColor="#0F0E0C" />

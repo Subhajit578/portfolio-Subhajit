@@ -10,13 +10,14 @@ import { site } from '@/lib/site';
 const About = () => {
   const headingText = 'Who Am I';
   const descriptionText =
-    'I am a software developer who likes the hard half of the stack: the services, the sandboxes, and the infrastructure everything else quietly depends on.';
-  const aboutMeText = `I am a Computer Science student at Iowa State University, graduating in May 2026, and I have spent the last two years building backends that hold up under real load. At Workiva I ship REST endpoints and event-driven Go microservices on an enterprise compliance platform, backed by MongoDB and PostgreSQL data models tuned against millions of workflow records.
+    ' I am a software developer driven by a passion for building things that work reliably, age well, and earn their place with the people using them.';
+  const aboutMeText = `I am a recent Computer Science graduate from Iowa State University, and I have spent the last two years building backends that hold up under real load. To me, software is more than code in an editor. It is about building something that makes technology feel effortless and genuinely helps people in their daily life.
 
-What pulls me in is the layer most people never see. I have written a code-execution engine from scratch that runs untrusted submissions inside locked-down Docker containers, an orchestrator that keeps a warm pool of EC2 sandboxes ready so nobody waits on a cold start, and a streaming parser that turns a model's token stream into files on disk while it is still generating.
+My journey in CS began with right clicking a web page and hitting inspect. Over time that curiosity turned into a real interest in how a system behaves under pressure, how a service stays up for people all over the world, and how it answers just as quickly whether someone is next door or on the other side of the planet.
 
-Alongside that I contribute to open source, most recently shipping merged features and bug fixes to Jitsi, and I spend my research hours turning unstructured SEC filings into measurable signal with embeddings and semantic similarity. Different problems, same instinct: build the thing properly, then make it fast, safe, and boring to operate.`;
+These days I am drawn to backend and infrastructure work, where those questions actually get answered. I contribute to open source most months, and most weeks I spend an evening reading about quantum computing and Web3. Away from the screen, I cook.
 
+Whether I am scaling a service, designing an architecture, or building a backend that has to stay up, my core focus does not change. Make it reliable, make it easier for the people who depend on it, and leave things better than I found them.`
   const sectionRef = useRef<HTMLDivElement>(null);
   const [imageFailed, setImageFailed] = useState(false);
 

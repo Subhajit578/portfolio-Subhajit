@@ -30,40 +30,46 @@ const Services = () => {
 
   const headingText = 'What I Do';
   const descriptionText =
-    "I build the parts of a product that have to keep working when traffic, untrusted input, or a flaky upstream shows up. That means well-shaped APIs, services that fail gracefully, and infrastructure that is cheap to run and dull to operate.";
+    'I specialize in building the backend systems and infrastructure that products quietly depend on. Whether it is for a business, a startup, or a product team, my job is to make sure the things people rely on keep running.';
 
   const services = [
     {
       id: '01',
-      title: 'Backend & Distributed Systems',
+      title: 'Backend Development',
       description:
-        'REST APIs and event-driven services designed around clear contracts and honest failure modes. I decouple long-running work from user-facing requests, model data for the queries that actually run, and document every endpoint so the next person is never guessing.',
+        'I design and build the APIs and services the rest of a product sits on top of. That means clear contracts, data models shaped around the queries that actually run, and behaviour that stays predictable when something upstream fails. I have done this both at work on an enterprise compliance platform and across my own projects, in Node, Express, and Go.',
       items: [
-        'Node.js, Express, Go & RabbitMQ Microservices',
-        'PostgreSQL / MongoDB Data Modeling & Query Tuning',
-        'JWT Auth, RBAC & OpenAPI-Documented REST APIs',
+        'REST APIs and Microservices',
+        'Event Driven Services with RabbitMQ',
+        'PostgreSQL and MongoDB Data Modeling',
+        'Query Tuning and Indexing',
+        'JWT Auth and Role Based Access Control',
       ],
     },
     {
       id: '02',
-      title: 'AI Product Engineering',
+      title: 'Cloud and DevOps',
       description:
-        'Turning LLMs into features that hold up in production. I stream model output into real artifacts, ground retrieval in embeddings rather than keywords, and always build the fallback path for when an upstream API decides to have a bad day.',
+        'I get services onto the cloud and keep them there. Containers, automated deploys, and enough monitoring to know something is wrong before a user has to tell me. I care about the unglamorous parts too, like isolating what runs where, capping what a process is allowed to consume, and reclaiming what is idle so the bill stays sane.',
       items: [
-        'Claude & OpenAI API Integration, Streaming Pipelines',
-        'Embeddings & Vector Search (MongoDB Atlas, pgvector)',
-        'Content Extraction, Prompt Design & Graceful Fallbacks',
+        'Docker and Multi Stage Builds',
+        'Kubernetes, Helm and ArgoCD',
+        'AWS EC2, Auto Scaling and Nginx',
+        'GitHub Actions CI/CD Pipelines',
+        'Prometheus and Grafana Monitoring',
       ],
     },
     {
       id: '03',
-      title: 'Cloud, Containers & Sandboxing',
+      title: 'AI Integration',
       description:
-        'Shipping services to AWS and keeping them isolated, observable, and affordable. I have built hardened Docker sandboxes for running untrusted code and warm-pool orchestrators that take cold starts off the request path entirely.',
+        'I add AI features that hold up outside a demo. That means streaming model output as it arrives instead of making people wait, grounding search in embeddings so it matches meaning rather than exact words, and always writing the fallback path for when an upstream API has a bad day.',
       items: [
-        'Docker Isolation, Resource Caps & Untrusted Code Execution',
-        'AWS EC2, Auto Scaling, Nginx & Wildcard-SSL Routing',
-        'GitHub Actions CI/CD with Prometheus & Grafana Monitoring',
+        'Claude and OpenAI API Integration',
+        'Streaming Responses and Token Parsing',
+        'Vector Search and Semantic Retrieval',
+        'Content Extraction Pipelines',
+        'Prompt Design and Graceful Fallbacks',
       ],
     },
   ];

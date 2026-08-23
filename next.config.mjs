@@ -7,6 +7,14 @@
  */
 
 const nextConfig = {
+  /**
+   * `next dev` and `next build` both write to the same output directory by
+   * default, so running a build while the dev server is up wipes the CSS the
+   * dev server is serving and every page renders unstyled until it restarts.
+   * Giving dev its own directory makes that collision impossible. Production
+   * output stays at `.next`, so deploys are unaffected.
+   */
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
